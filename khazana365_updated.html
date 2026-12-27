@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d0c">
+<title>KHAZANA 365 – Smart Savings Wallet</title>
+<style>
+:root{--bg:#090d0c;--panel:#121b17;--glass:rgba(25,39,32,.78);--line:rgba(177,220,190,.13);--green:#69d49b;--gold:#e8c66a;--muted:#91a49a;--white:#f2f7f3;--red:#ff7777;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#173c2b 0,transparent 40%),radial-gradient(ellipse at 100% 10%,#332b13 0,transparent 28%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1250px;margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#83e8b0,#28784f);display:grid;place-items:center;color:#07130c;font-weight:950;font-size:23px;box-shadow:0 8px 30px #2b9c6233}.brand h1{font-size:21px;letter-spacing:1.8px;margin:0}.brand small{color:var(--muted);letter-spacing:2px;font-size:9px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{padding:11px 15px;border-radius:12px;background:linear-gradient(135deg,#79e0a8,#3eaa70);color:#07130c;font-weight:800;font-size:12px;box-shadow:0 8px 22px #42bd7930}.btn.secondary{background:#1c2a23;color:var(--white);border:1px solid var(--line);box-shadow:none}.btn.gold{background:linear-gradient(135deg,#f2d98a,#c69c3e)}.btn.danger{background:#482326;color:#ffb4b4;border:1px solid #8d3c42;box-shadow:none}.tabs{display:flex;gap:7px;overflow:auto;padding:7px;background:#111a16;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;position:sticky;top:8px;z-index:5;backdrop-filter:blur(18px)}.tab{flex:1;min-width:90px;padding:12px 10px;background:transparent;color:var(--muted);border-radius:11px;font-weight:750;font-size:12px}.tab.active{background:#244333;color:#9af0bd;box-shadow:inset 0 0 0 1px #5fc68c44}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,rgba(30,47,38,.88),rgba(15,24,20,.92));border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 12px 40px #0003;backdrop-filter:blur(18px)}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}.big{font-size:clamp(23px,4vw,34px);font-weight:850;margin:8px 0 4px;letter-spacing:-1px}.green{color:var(--green)}.goldtxt{color:var(--gold)}.muted{color:var(--muted)}.sub{font-size:12px;color:var(--muted);line-height:1.6}.section-title{font-size:22px;margin:0 0 6px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 17px}.progress{height:9px;background:#27352d;border-radius:20px;overflow:hidden;margin-top:13px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#43bd7c,#a1e8b6);border-radius:20px;width:0}
+.hidden{display:none!important}.field{width:100%;background:#0c1410;color:var(--white);border:1px solid #34463b;border-radius:11px;padding:12px;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #69d49b1c}.field::placeholder{color:#71857a}label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin:12px 0 6px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.stat{font-size:12px;color:var(--muted);margin-top:5px}.calendar-tools{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:9px;margin-bottom:14px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{min-height:91px;text-align:left;padding:10px;border-radius:14px;background:#17231c;border:1px solid var(--line);color:var(--white);transition:.18s}.day:hover{transform:translateY(-2px);border-color:#69d49b88}.day b{display:block;font-size:14px}.day small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.day .status{font-size:9px;margin-top:7px;font-weight:900;letter-spacing:.5px}.day.partial{border-color:#b18b32;background:#302a18}.day.complete{border-color:#399e68;background:#173a28}.day.extra{border-color:#c69c3e;background:#3a3018}.day.missed{border-color:#a84949;background:#351d20}.day.notstarted{background:#17211c}.list-days{display:flex;flex-direction:column;gap:7px}.list-days .day{min-height:0;display:flex;align-items:center;justify-content:space-between;gap:10px}.list-days .day small,.list-days .day .status{margin:0}
+.badge{display:inline-block;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.5px;background:#25342b;color:#dce9df}.badge.partial{background:#4b3c17;color:#ffe08b}.badge.complete{background:#19472e;color:#8df0b5}.badge.extra{background:#514016;color:#ffe08b}.badge.missed{background:#51282b;color:#ffaaaa}
+.tx{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.tx:last-child{border:0}.tx strong{display:block}.tx small{color:var(--muted);display:block;margin-top:4px}.amount-pos{color:var(--green);font-weight:850}.amount-neg{color:#ff9292;font-weight:850}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.modal-back{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal-back.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#111b16;border:1px solid #4b6957;border-radius:22px;padding:22px;box-shadow:0 30px 100px #000b}.modal h2{margin:0 0 5px}.modal .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.actions button{flex:1;min-width:120px}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#d9f7e5;color:#0b2114;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:800;z-index:40;display:none;box-shadow:0 10px 30px #0006}.bottom-note{text-align:center;color:#64776c;font-size:10px;margin-top:25px}
+@media(max-width:850px){.span-3{grid-column:span 6}.span-4,.span-5,.span-7,.span-8{grid-column:span 12}.span-6{grid-column:span 6}.calendar-tools{grid-template-columns:1fr 1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.app{padding:15px 11px 90px}.brand h1{font-size:17px}.top{align-items:flex-start}.top-actions .btn{padding:9px;font-size:10px}.span-3,.span-6{grid-column:span 12}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.day{min-height:84px;padding:8px}.tabs{top:4px}.tab{min-width:83px;font-size:10px}}
+
+/* Requested finishing touches: rounder corners, gentle motion, and bold text. */
+body, body *{font-weight:700!important}
+.card{border-radius:29px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 48px #0005;border-color:#69d49b55}
+.btn{border-radius:19px;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 25px #42bd793d}
+.btn:active:not(:disabled){transform:scale(.97)}
+.tabs{border-radius:25px}
+.tab{border-radius:19px;transition:background .2s ease,color .2s ease}
+.logo{border-radius:21px;animation:logoFloat 3.2s ease-in-out infinite}
+.field{border-radius:17px;transition:border-color .2s ease,box-shadow .2s ease}
+.day{border-radius:21px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.day:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 10px 24px #0004}
+.badge{border-radius:999px}
+.modal{border-radius:32px;animation:modalIn .25s ease-out}
+.modal-back.show{animation:fadeIn .2s ease}
+.toast{border-radius:20px;animation:toastIn .25s ease-out}
+.page:not(.hidden){animation:pageIn .3s ease-out}
+.tx{align-items:center}
+.tx-info{min-width:0;flex:1}
+.tx-end{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.tx-delete{padding:8px 13px;font-size:11px}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:520px){.tx{align-items:flex-start}.tx-end{flex-direction:column;align-items:flex-end;gap:7px}.tx-delete{padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">K</div><div><h1>KHAZANA 365</h1><small>SMART SAVINGS WALLET</small></div></div>
+ <div class="top-actions"><button class="btn secondary" onclick="exportCSV()">Export CSV</button><button class="btn gold" onclick="backupJSON()">Backup</button></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="home" onclick="showTab('home')">⌂ Home</button>
+ <button class="tab" data-tab="calendar" onclick="showTab('calendar')">▦ 365 Days</button>
+ <button class="tab" data-tab="wallet" onclick="showTab('wallet')">◈ Wallet</button>
+ <button class="tab" data-tab="calculator" onclick="showTab('calculator')">＋ Calculator</button>
+ <button class="tab" data-tab="profile" onclick="showTab('profile')">☻ Profile</button>
+</nav>
+
+<section id="home" class="page">
+ <div class="section-head"><div><div class="eyebrow">Your financial journey</div><h2 class="section-title">Your savings, your rules.</h2><div class="sub">Every day is unlocked. Save in any order, at your own pace.</div></div></div>
+ <div class="grid">
+  <div class="card span-6"><div class="eyebrow">Actual wallet balance</div><div class="big green" id="homeBalance">Rs. 0</div><div class="stat">Real recorded deposits minus withdrawals</div></div>
+  <div class="card span-3"><div class="eyebrow">Total deposited</div><div class="big" id="homeDeposits">Rs. 0</div><div class="stat">Across all transactions</div></div>
+  <div class="card span-3"><div class="eyebrow">Withdrawals</div><div class="big" id="homeWithdrawals">Rs. 0</div><div class="stat">Recorded wallet withdrawals</div></div>
+  <div class="card span-7"><div class="eyebrow">365-day challenge progress</div><div class="big goldtxt" id="homeSaved">Rs. 0</div><div class="stat" id="homeTargetText">of Rs. 133,590 challenge target</div><div class="progress"><i id="homeProgress"></i></div><div class="stat" id="homeCompleted">0 of 365 days fully funded</div></div>
+  <div class="card span-5"><div class="eyebrow">Challenge formula</div><div class="big">Rs. 2 × Day</div><div class="sub">Day 1 = Rs. 2 · Day 100 = Rs. 200 · Day 365 = Rs. 730</div><div class="big goldtxt">Rs. 133,590</div><div class="stat">Total target across all 365 days</div><button class="btn" style="margin-top:13px" onclick="showTab('calendar')">Open calendar →</button></div>
+  <div class="card span-12"><div class="section-head"><div><div class="eyebrow">Recent activity</div><h3 style="margin:5px 0 0">Latest transactions</h3></div><button class="btn secondary" onclick="showTab('wallet')">View all</button></div><div id="recentTx"></div></div>
+ </div>
+</section>
+
+<section id="calendar" class="page hidden">
+ <div class="section-head"><div><div class="eyebrow">No sequential restrictions</div><h2 class="section-title">365-day savings calendar</h2><div class="sub">Tap any day — Day 365 is just as accessible as Day 1.</div></div><button class="btn gold" onclick="openDay(365)">Jump to Day 365</button></div>
+ <div class="calendar-tools">
+  <input id="daySearch" class="field" placeholder="Search day number…" oninput="renderDays()">
+  <select id="dayFilter" class="field" onchange="renderDays()"><option value="all">All statuses</option><option value="not">Not started</option><option value="partial">Partially completed</option><option value="complete">Fully completed</option><option value="extra">Extra savings</option><option value="missed">Missed</option></select>
+  <select id="dayMonth" class="field" onchange="renderDays()"><option value="all">All months</option></select>
+  <button id="viewToggle" class="btn secondary" onclick="toggleView()">List view</button>
+ </div>
+ <div id="daysContainer" class="days"></div>
+</section>
+
+<section id="wallet" class="page hidden">
+ <div class="section-head"><div><div class="eyebrow">Real transaction ledger</div><h2 class="section-title">My Wallet</h2><div class="sub">Challenge targets are not money. Only transactions change this balance.</div></div></div>
+ <div class="grid">
+  <div class="card span-12"><div class="eyebrow">Available balance</div><div class="big green" id="walletBalance">Rs. 0</div><div class="sub" id="walletBreakdown">Deposits Rs. 0 − Withdrawals Rs. 0</div></div>
+  <div class="card span-6"><h3 style="margin-top:0">Add money</h3><label>Amount (Rs.)</label><input id="walletDepositAmount" class="field" type="number" min="0.01" step="0.01" placeholder="e.g. 500"><label>Optional note</label><input id="walletDepositNote" class="field" placeholder="Cash added"><button class="btn" style="margin-top:13px;width:100%" onclick="walletDeposit()">Confirm deposit</button><div class="sub">You can optionally link a wallet deposit to a challenge day from that day's screen.</div></div>
+  <div class="card span-6"><h3 style="margin-top:0">Withdraw money</h3><label>Amount (Rs.)</label><input id="walletWithdrawAmount" class="field" type="number" min="0.01" step="0.01" placeholder="e.g. 100"><label>Optional note</label><input id="walletWithdrawNote" class="field" placeholder="Reason for withdrawal"><button class="btn danger" style="margin-top:13px;width:100%" onclick="walletWithdraw()">Record withdrawal</button><div class="sub">Withdrawals cannot exceed your available balance.</div></div>
+  <div class="card span-12"><div class="section-head"><h3 style="margin:0">All transactions</h3><span class="muted" id="txCount"></span></div><div id="allTx"></div></div>
+ </div>
+</section>
+
+<section id="calculator" class="page hidden">
+ <div class="section-head"><div><div class="eyebrow">Accurate savings mathematics</div><h2 class="section-title">Smart Calculator</h2><div class="sub">Targets use the linear Rs. 2 increase — never doubling.</div></div></div>
+ <div class="grid">
+  <div class="card span-6"><h3 style="margin-top:0">Day target calculator</h3><label>Day number (1–365)</label><input id="calcDay" class="field" type="number" min="1" max="365" value="100"><button class="btn" style="margin-top:12px" onclick="calculate()">Calculate</button><div id="calcResult" style="margin-top:17px"></div></div>
+  <div class="card span-6"><h3 style="margin-top:0">Custom amount calculator</h3><label>Target amount (Rs.)</label><input id="customTarget" class="field" type="number" min="0" step=".01" placeholder="200"><label>Already deposited (Rs.)</label><input id="customSaved" class="field" type="number" min="0" step=".01" placeholder="75"><div id="customResult" class="big goldtxt">Remaining: —</div><button class="btn secondary" onclick="customCalculate()">Calculate remaining</button></div>
+  <div class="card span-12"><div class="eyebrow">Challenge reference</div><div class="grid"><div class="span-3"><div class="big">Rs. 2</div><div class="stat">Day 1</div></div><div class="span-3"><div class="big">Rs. 200</div><div class="stat">Day 100</div></div><div class="span-3"><div class="big">Rs. 400</div><div class="stat">Day 200</div></div><div class="span-3"><div class="big goldtxt">Rs. 730</div><div class="stat">Day 365</div></div></div><hr style="border-color:var(--line);margin:17px 0"><div class="sub">Individual target = 2 × n<br>Cumulative target through day n = n × (n + 1)<br>Full challenge = 365 × 366 = Rs. 133,590</div></div>
+ </div>
+</section>
+
+<section id="profile" class="page hidden">
+ <div class="section-head"><div><div class="eyebrow">Your data & preferences</div><h2 class="section-title">Profile & Backup</h2><div class="sub">Your records are stored locally in this browser on this device.</div></div></div>
+ <div class="grid">
+  <div class="card span-6"><h3 style="margin-top:0">Backup your data</h3><p class="sub">Download a JSON backup containing your challenge days and complete transaction history.</p><button class="btn gold" onclick="backupJSON()">Download JSON backup</button></div>
+  <div class="card span-6"><h3 style="margin-top:0">Restore backup</h3><p class="sub">Choose a KHAZANA 365 JSON backup. Restore replaces current browser data.</p><input id="restoreFile" type="file" accept=".json,application/json" class="field"><button class="btn secondary" style="margin-top:10px" onclick="restoreJSON()">Restore backup</button></div>
+  <div class="card span-6"><h3 style="margin-top:0">Export transactions</h3><p class="sub">Download transaction records in CSV format for spreadsheets.</p><button class="btn" onclick="exportCSV()">Export CSV</button></div>
+  <div class="card span-6"><h3 style="margin-top:0">Storage information</h3><p class="sub">Data uses browser LocalStorage. Clearing browser site data or changing devices can remove it. Export backups regularly.</p><span class="badge complete">Local storage active</span></div>
+  <div class="card span-12"><h3 style="margin-top:0;color:#ffaaaa">Danger zone</h3><p class="sub">This permanently clears this browser's KHAZANA 365 data. Export a backup first.</p><button class="btn danger" onclick="clearAll()">Delete all local data</button></div>
+ </div>
+</section>
+<div class="bottom-note">KHAZANA 365 · Personal savings tracker · Not a bank or payment processor</div>
+</div>
+
+<div class="modal-back" id="dayModal" onclick="if(event.target===this)closeModal()"><div class="modal">
+ <div style="display:flex;justify-content:space-between;gap:10px"><div><div class="eyebrow">Independently unlocked day</div><h2 id="modalTitle">Day 1</h2><div class="sub" id="modalStatus"></div></div><button class="btn secondary" onclick="closeModal()">✕</button></div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card span-6"><div class="eyebrow">Required target</div><div class="big goldtxt" id="modalTarget">Rs. 2</div></div>
+  <div class="card span-6"><div class="eyebrow">Previously deposited</div><div class="big green" id="modalSaved">Rs. 0</div></div>
+  <div class="card span-12"><div class="eyebrow">Remaining to target</div><div class="big" id="modalRemaining">Rs. 2</div></div>
+ </div>
+ <label>Deposit amount (Rs.)</label><input id="modalAmount" class="field" type="number" min="0.01" step="0.01" placeholder="Enter any amount">
+ <label>Deposit date</label><input id="modalDate" class="field" type="date">
+ <label>Optional note</label><input id="modalNote" class="field" placeholder="e.g. Weekly savings">
+ <div class="actions"><button class="btn" onclick="depositDay('custom')">Deposit custom</button><button class="btn gold" onclick="depositDay('full')">Deposit remaining target</button></div>
+ <div class="actions"><button class="btn secondary" onclick="depositDay('more')">Add more money</button><button class="btn secondary" onclick="showDayHistory()">Transaction history</button></div>
+ <div class="actions"><button class="btn danger" onclick="markMissed()">Mark missed</button><button class="btn secondary" onclick="unmarkMissed()">Clear missed status</button></div>
+ <div class="sub" style="margin-top:12px">A deposit records the actual amount entered. “Completed” is calculated only when recorded deposits reach the target. No fake completion or automatic money is created.</div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY="khazana365_v1";
+const TOTAL_TARGET=133590;
+let state={version:1,transactions:[],missed:[],notes:{},challengeStart:null};
+let selectedDay=1,viewMode="grid",toastTimer;
+const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2});
+const rupees=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
+const paisa=n=>Math.round((Number(n)+Number.EPSILON)*100);
+const fmtDate=t=>new Date(t).toLocaleString();
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.transactions)){state={...state,...d};}}}catch(e){console.warn(e)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2600)}
+function totals(){let deposits=0,withdrawals=0,challenge=0;for(const t of state.transactions){if(t.type==="DEPOSIT"){deposits+=t.amount; if(t.day>=1&&t.day<=365)challenge+=t.amount;}else if(t.type==="WITHDRAWAL")withdrawals+=t.amount;}return{deposits,withdrawals,balance:deposits-withdrawals,challenge};}
+function daySaved(day){return state.transactions.reduce((s,t)=>s+(t.type==="DEPOSIT"&&t.day===day?t.amount:0),0)}
+function dayStatus(day){let target=day*200,saved=daySaved(day);if(saved>target)return"extra";if(saved===target&&target>0)return"complete";if(saved>0)return"partial";if(state.missed.includes(day))return"missed";return"not"}
+function statusText(s){return({not:"NOT STARTED",partial:"PARTIAL",complete:"COMPLETED",extra:"EXTRA SAVINGS",missed:"MISSED"})[s]||s}
+function renderAll(){renderHome();renderWallet();if(!document.getElementById("calendar").classList.contains("hidden"))renderDays();}
+function renderHome(){const t=totals();set("homeBalance",rupees(t.balance/100));set("homeDeposits",rupees(t.deposits/100));set("homeWithdrawals",rupees(t.withdrawals/100));set("homeSaved",rupees(t.challenge/100));let pct=Math.min(100,t.challenge/(TOTAL_TARGET*100)*100);document.getElementById("homeProgress").style.width=pct+"%";let completed=0;for(let d=1;d<=365;d++)if(["complete","extra"].includes(dayStatus(d)))completed++;set("homeCompleted",completed+" of 365 days fully funded");set("homeTargetText","of "+rupees(TOTAL_TARGET)+" challenge target · "+pct.toFixed(1)+"%");let tx=[...state.transactions].sort((a,b)=>b.timestamp-a.timestamp).slice(0,5);document.getElementById("recentTx").innerHTML=tx.length?tx.map(txHTML).join(""):'<div class="empty">No transactions yet. Open any day to make your first deposit.</div>';}
+function set(id,v){document.getElementById(id).textContent=v}
+function txHTML(t){let positive=t.type==="DEPOSIT";return `<div class="tx"><div class="tx-info"><strong>${positive?"Deposit":"Withdrawal"} ${t.day? "· Day "+t.day:"· Wallet"}</strong><small>${escapeHTML(t.note||"No note")} · ${fmtDate(t.timestamp)}</small></div><div class="tx-end"><div class="${positive?"amount-pos":"amount-neg"}">${positive?"+":"−"}${money(t.amount/100)}</div><button class="btn danger tx-delete" type="button" onclick="deleteTransaction('${escapeHTML(t.id)}')">Delete</button></div></div>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTab(tab){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="calendar")renderDays();if(tab==="home")renderHome();if(tab==="wallet")renderWallet();window.scrollTo({top:0,behavior:"smooth"})}
+function renderDays(){let q=document.getElementById("daySearch").value.trim(),filter=document.getElementById("dayFilter").value,month=document.getElementById("dayMonth").value;let days=[];for(let d=1;d<=365;d++){let s=dayStatus(d);let m=Math.floor((d-1)/30)+1;if(q&&!String(d).includes(q))continue;if(filter!=="all"&&filter!==s)continue;if(month!=="all"&&month!==String(m))continue;days.push(d)}
+let container=document.getElementById("daysContainer");container.className=viewMode==="grid"?"days":"list-days";container.innerHTML=days.map(d=>{let s=dayStatus(d);return `<button class="day ${s}" onclick="openDay(${d})"><div><b>DAY ${d}</b><small>Target ${rupees(2*d)}</small></div><div class="status">${statusText(s)}</div></button>`}).join("")||'<div class="empty" style="grid-column:1/-1">No days match this filter.</div>'}
+function toggleView(){viewMode=viewMode==="grid"?"list":"grid";document.getElementById("viewToggle").textContent=viewMode==="grid"?"List view":"Grid view";renderDays()}
+function openDay(day){selectedDay=day;updateDayModal();document.getElementById("modalAmount").value="";document.getElementById("modalNote").value="";document.getElementById("modalDate").value=new Date().toISOString().slice(0,10);document.getElementById("dayModal").classList.add("show")}
+function closeModal(){document.getElementById("dayModal").classList.remove("show")}
+function updateDayModal(){let target=selectedDay*200,saved=daySaved(selectedDay),s=dayStatus(selectedDay);set("modalTitle","Day "+selectedDay);set("modalStatus",statusText(s));set("modalTarget",rupees(target/100));set("modalSaved",rupees(saved/100));set("modalRemaining",rupees(Math.max(0,target-saved)/100))}
+function depositDay(mode){let target=selectedDay*200,saved=daySaved(selectedDay),amount;if(mode==="full")amount=Math.max(0,target-saved);else{let v=Number(document.getElementById("modalAmount").value);if(!Number.isFinite(v)||v<=0){toast("Enter a valid deposit amount.");return}amount=paisa(v)}if(amount<=0){toast("The target is already funded. Use Add more money for extra savings.");return}
+let dateValue=document.getElementById("modalDate").value;let stamp=dateValue?new Date(dateValue+"T12:00:00").getTime():Date.now();if(!Number.isFinite(stamp)){toast("Invalid deposit date.");return}
+state.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random(),type:"DEPOSIT",amount,day:selectedDay,timestamp:stamp,note:document.getElementById("modalNote").value.trim()});state.missed=state.missed.filter(d=>d!==selectedDay);save();updateDayModal();renderAll();toast("Deposit recorded: "+rupees(amount/100))}
+function markMissed(){if(daySaved(selectedDay)>0){toast("This day has deposits. It cannot be marked missed.");return}if(!state.missed.includes(selectedDay))state.missed.push(selectedDay);save();updateDayModal();renderAll();toast("Day marked missed. You can still deposit anytime.")}
+function unmarkMissed(){state.missed=state.missed.filter(d=>d!==selectedDay);save();updateDayModal();renderAll();toast("Missed status cleared.")}
+function showDayHistory(){let tx=state.transactions.filter(t=>t.day===selectedDay).sort((a,b)=>b.timestamp-a.timestamp);alert(tx.length?tx.map(t=>`${money(t.amount/100)} · ${fmtDate(t.timestamp)}${t.note?"\\n"+t.note:""}`).join("\\n\\n"):"No transactions for this day.");}
+function walletDeposit(){let a=Number(document.getElementById("walletDepositAmount").value);if(!Number.isFinite(a)||a<=0){toast("Enter a valid amount.");return}state.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:"DEPOSIT",amount:paisa(a),day:0,timestamp:Date.now(),note:document.getElementById("walletDepositNote").value.trim()});save();document.getElementById("walletDepositAmount").value="";document.getElementById("walletDepositNote").value="";renderAll();toast("Wallet deposit recorded.")}
+function walletWithdraw(){let a=Number(document.getElementById("walletWithdrawAmount").value),p=paisa(a),t=totals();if(!Number.isFinite(a)||a<=0){toast("Enter a valid amount.");return}if(p>t.balance){toast("Insufficient wallet balance.");return}state.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:"WITHDRAWAL",amount:p,day:0,timestamp:Date.now(),note:document.getElementById("walletWithdrawNote").value.trim()});save();document.getElementById("walletWithdrawAmount").value="";document.getElementById("walletWithdrawNote").value="";renderAll();toast("Withdrawal recorded.")}
+function deleteTransaction(id){let index=state.transactions.findIndex(t=>String(t.id)===String(id));if(index===-1){toast("Transaction not found.");return}let tx=state.transactions[index];if(!confirm(`Delete this ${tx.type.toLowerCase()} of ${money(tx.amount/100)}? This cannot be undone.`))return;state.transactions.splice(index,1);save();renderAll();if(document.getElementById("dayModal").classList.contains("show"))updateDayModal();toast("Transaction deleted successfully.")}
+function renderWallet(){let t=totals();set("walletBalance",rupees(t.balance/100));set("walletBreakdown","Deposits "+rupees(t.deposits/100)+" − Withdrawals "+rupees(t.withdrawals/100));let tx=[...state.transactions].sort((a,b)=>b.timestamp-a.timestamp);set("txCount",tx.length+" records");document.getElementById("allTx").innerHTML=tx.length?tx.map(txHTML).join(""):'<div class="empty">Your transaction history will appear here.</div>'}
+function calculate(){let n=Number(document.getElementById("calcDay").value);if(!Number.isInteger(n)||n<1||n>365){toast("Enter a whole day number from 1 to 365.");return}let individual=2*n,cumulative=n*(n+1);document.getElementById("calcResult").innerHTML=`<div class="big green">${rupees(individual)}</div><div class="sub">Day ${n} individual target</div><div class="big goldtxt">${rupees(cumulative)}</div><div class="sub">Cumulative target through Day ${n}</div>`}
+function customCalculate(){let t=Number(document.getElementById("customTarget").value),s=Number(document.getElementById("customSaved").value);if(!Number.isFinite(t)||!Number.isFinite(s)||t<0||s<0){toast("Enter valid non-negative amounts.");return}let rem=Math.max(0,t-s),extra=Math.max(0,s-t);document.getElementById("customResult").textContent="Remaining: "+rupees(rem)+(extra?" · Extra: "+rupees(extra):"")}
+function exportCSV(){let rows=[["transaction_id","type","amount_rupees","challenge_day","timestamp","note"],...state.transactions.map(t=>[t.id,t.type,(t.amount/100).toFixed(2),t.day,new Date(t.timestamp).toISOString(),t.note||""])];download("khazana365_transactions.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv");toast("CSV export downloaded.")}
+function backupJSON(){download("khazana365_backup.json",JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),"application/json");toast("Backup downloaded.")}
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+async function restoreJSON(){let file=document.getElementById("restoreFile").files[0];if(!file){toast("Choose a JSON backup first.");return}try{let d=JSON.parse(await file.text());if(!d||!Array.isArray(d.transactions)||!Array.isArray(d.missed))throw Error("Invalid backup format");if(!confirm("Restore will replace all current KHAZANA 365 data in this browser. Continue?"))return;state={version:1,transactions:d.transactions,missed:d.missed,notes:d.notes||{},challengeStart:d.challengeStart||null};save();renderAll();toast("Backup restored successfully.");}catch(e){toast("Could not restore: "+e.message)}}
+function clearAll(){if(!confirm("Delete ALL KHAZANA 365 data from this browser? This cannot be undone. Export a backup first."))return;if(!confirm("Final confirmation: permanently delete all transactions?"))return;localStorage.removeItem(KEY);state={version:1,transactions:[],missed:[],notes:{},challengeStart:null};renderAll();renderDays();toast("Local data cleared.")}
+function initMonths(){let s=document.getElementById("dayMonth");for(let i=1;i<=13;i++){let start=(i-1)*30+1,end=Math.min(i*30,365);let o=document.createElement("option");o.value=i;o.textContent=`Group ${i} · Days ${start}–${end}`;s.appendChild(o)}}
+load();initMonths();renderAll();calculate();
+</script>
+</body>
+</html>
